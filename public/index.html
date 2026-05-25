@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Huellitas Perdidas</title>
+</head>
+
+<body>
+
+<h1>Huellitas Perdidas</h1>
+
+<!-- LOGIN -->
+<div id="loginView">
+  <h2>Login</h2>
+
+  Correo:<br>
+  <input id="loginCorreo"><br><br>
+
+  Contraseña:<br>
+  <input id="loginPass" type="password"><br><br>
+
+  <button id="loginBtn">Entrar</button><br><br>
+
+  <button onclick="mostrar('registroView')">Crear cuenta</button>
+</div>
+
+<!-- REGISTRO -->
+<div id="registroView" style="display:none;">
+  <h2>Registro</h2>
+
+  Correo:<br>
+  <input id="regCorreo"><br><br>
+
+  Contraseña:<br>
+  <input id="regPass" type="password"><br><br>
+
+  <button id="regBtn">Crear</button><br><br>
+
+  <button onclick="mostrar('loginView')">Volver</button>
+</div>
+
+<!-- MAPA -->
+<div id="mapaView" style="display:none;">
+  <h2>Mapa</h2>
+
+  <button id="btnTodas">Todas</button>
+  <button id="btnPerdidas">Perdidas</button>
+  <button id="btnEncontradas">Encontradas</button><br><br>
+  
+
+  <button onclick="mostrar('buscarView')">Buscar</button>
+  <button onclick="mostrar('reporteView')">Reportar</button><br><br>
+  <button onclick="ejecutarETL()">Ejecutar ETL</button>
+  <ul id="mapa"></ul>
+</div>
+
+<!-- DETALLE -->
+<div id="detalleView" style="display:none;">
+  <button onclick="mostrar('mapaView')">Volver</button>
+
+  <h2>Detalle de la mascota</h2>
+
+  <div id="detalle">
+    <!-- Aquí se llena con JS -->
+  </div>
+</div>
+<div id="Itsmine" style="display:none;">
+  <button onclick="mostrar('mapaView')">Volver</button>
+
+  <h2>Es mio</h2>
+
+  <div id="mine">
+    <!-- Aquí se llena con JS -->
+  </div>
+</div>
+
+<!-- BUSCAR -->
+<div id="buscarView" style="display:none;">
+  <button onclick="mostrar('mapaView')">Volver</button>
+
+  <h2>Buscar</h2>
+
+  Especie:<br>
+  <input id="b_especie"><br><br>
+
+  Raza:<br>
+  <input id="b_raza"><br><br>
+
+  Color:<br>
+  <input id="b_color"><br><br>
+
+  <button id="searchBtn">Buscar</button><br><br>
+
+  <ul id="resultados"></ul>
+</div>
+
+<!-- REPORTE -->
+<div id="reporteView" style="display:none;">
+  <button onclick="mostrar('mapaView')">Volver</button>
+
+  <h2>Reportar mascota</h2>
+
+  Nombre:<br>
+  <input id="nombre"><br><br>
+
+  Especie (perro/gato):<br>
+  <input id="especie"><br><br>
+
+  Raza:<br>
+  <input id="raza"><br><br>
+
+  Color:<br>
+  <input id="color"><br><br>
+
+  Tamaño:<br>
+  <input id="tamano"><br><br>
+
+  Estado (perdido/encontrado):<br>
+  <input id="estado"><br><br>
+
+  Ubicación:<br>
+  <input id="ubicacion"><br><br>
+
+  Localidad:<br>
+  <input id="localidad"><br><br>
+
+  Barrio:<br>
+  <input id="barrio"><br><br>
+
+  Descripción:<br>
+  <input id="descripcion"><br><br>
+
+  Contacto:<br>
+  <input id="contacto"><br><br>
+
+  <button id="postBtn">Publicar</button>
+</div>
+
+<script src="./js/sql.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBstukCj-Y3aT9YxCaJP5l3SpA3Y3wPaek",
+  authDomain: "huellitas-perdidas-a90ec.firebaseapp.com",
+  projectId: "huellitas-perdidas-a90ec",
+  storageBucket: "huellitas-perdidas-a90ec.firebasestorage.app",
+  messagingSenderId: "559524675377",
+  appId: "1:559524675377:web:5fa1f20197a1f193ff3a10"
+}
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.db = db;
+  window.collection = collection;
+  window.addDoc = addDoc;
+  window.getDocs = getDocs; 
+  window.updateDoc = updateDoc;
+  window.doc = doc;
+</script>
+</body>
+</html>
